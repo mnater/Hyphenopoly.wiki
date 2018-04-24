@@ -298,9 +298,58 @@ var Hyphenopoly = {
 ````
 Can be set to something visible for testing and documentation.
 
-### orphanControl [number | default: 1]
-[todo]
-### compound [String | default: "hyphen"]
-[todo]
-## Globals
-`Hyphenopoly`
+### orphanControl
+````
+type: number (1 | 2 | 3)
+default: 1
+````
+Prevent [orphans](https://en.wikipedia.org/wiki/Widows_and_orphans)
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        classnames: {
+            "hyphenate": {
+                orphanControl: 1
+            }
+        }
+    }
+};
+</script>
+````
+There are three stages:
+1. allow orphans
+2. don't hyphenate the last word of an element
+3. don't hyphenate the last word of an element and replace the space before with a no-breaking space
+
+### compound
+````
+type: string ("auto" | "all" | "hyphen")
+default: "hyphen"
+````
+Define how compound words (words containing a hyphen) will be treated.
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        classnames: {
+            "hyphenate": {
+                compound: "hyphen"
+            }
+        }
+    }
+};
+</script>
+````
+Not all browsers recognize the hyphen as a possible line-breaking spot. Thus we have to handle this.
+There are three possible values:
+
+**"auto":** leave the hyphen as it is and hyphenate the parts: `com|pu|ter-aid|ed`
+
+**"all":** hyphenate the parts and insert a zero-width space after the hyphen: `com|pu|ter-|aid|ed`
+
+**"hyphen":** don't hyphenate the parts but insert a zero-width space after the hyphen: `computer-|aided`
