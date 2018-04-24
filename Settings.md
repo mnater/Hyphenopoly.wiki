@@ -1,9 +1,7 @@
-# Setup-API
-
-## Global Settings
+# Global Settings
 These settings apply to Hyphenopoly in general, independent of the class of the hyphenated elements.
 
-### timeout
+## timeout
 ````
 type: number
 default: 1000
@@ -25,7 +23,7 @@ var Hyphenopoly = {
 To prevent a _Flash Of Unhyphenated Content (FOUHC)_ Hyphenopoly_Loader.js hides text to be hyphenated until hyphenation is done. If something goes wrong (e.g. a ressource didn't load correctly) this timeout saves us from an empty page. The timeout is cleared when hyphenation succeeds.
 If the timeout kicks in, the `onTimeOut`event is fired.
 
-### defaultLanguage
+## defaultLanguage
 ````
 type: String
 default: "en-us"
@@ -48,7 +46,7 @@ Hyphenopoly.js does a good job here: it searches for a `lang`-tag going up all t
 
 _It's strongly recommended to set the language in HTML and use `defaultLanguage` only in cases where this wouldn't be possible!_
 
-### dontHyphenateClass
+## dontHyphenateClass
 ````
 type: String
 default: "donthyphenate"
@@ -74,7 +72,7 @@ Hyphenopoly.js hyphenates all elements having a class defined in `classnames` �
 </div>
 ````
 
-### dontHyphenate
+## dontHyphenate
 ````
 type: Object
 default: {
@@ -139,7 +137,7 @@ var Hyphenopoly = {
 </script>
 ````
 
-### safeCopy
+## safeCopy
 ````
 type: boolean
 default: true
@@ -161,7 +159,7 @@ To prevent soft hyphens from beeing copied to the clipboard, Hyphenopoly.js regi
 _It does NOT remove other `hyphen`-characters!_
 This feature is on by default, but it's a hack – disable it if you don't like it.
 
-### normalize
+## normalize
 ````
 type: boolean
 default: false
@@ -183,22 +181,22 @@ The pattern files work with _precomposed_ characters. So an `Å` (LATIN CAPITAL 
 If the text contains _composed_ characters they must be normalised to _precomposed_ characters. If `normalize` is activated and the user agent supports `String.prototype.normalize()` this can happen automatically.
 Since this comes with a performance penalty it is deactivated by default and it's recommended to use _precomposed_ characters in HTML.
 
-### onHyphenationFailed
+## onHyphenationFailed
 API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
 
-### onHyphenopolyStart [function | default: undefined]
+## onHyphenopolyStart [function | default: undefined]
 API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
 
-### onHyphenationDone [function | defalut: undefined]
+## onHyphenationDone [function | defalut: undefined]
 API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
 
-### onTimeOut [function | default: (see below)]
+## onTimeOut [function | default: (see below)]
 API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
 
-## Class Based Settings
+# Class Based Settings
 These settings can be set for each class.
 
-### minWordLength
+## minWordLength
 ````
 type: number
 default: 6
@@ -219,7 +217,7 @@ var Hyphenopoly = {
 };
 </script>
 ````
-### leftmin
+## leftmin
 ````
 type: number
 default: 0
@@ -243,11 +241,11 @@ var Hyphenopoly = {
 Leftmin is provided by the pattern-file but can be overwritten with a larger value.
 If leftmin is smaller than the value from the pattern-file, this has no effect.
 
-### leftminPerLang:
+## leftminPerLang:
 Same as leftmin but can be set per language.
 https://github.com/mnater/Hyphenopoly/issues/16
 
-### rightmin
+## rightmin
 ````
 type: number
 default: 0
@@ -271,11 +269,11 @@ var Hyphenopoly = {
 Rightmin is provided by the pattern-file but can be overwritten with a larger value.
 If rightmin is smaller than the value from the pattern-file, this has no effect.
 
-### rightminPerLang
+## rightminPerLang
 Same as rightmin but can be set per language.
 https://github.com/mnater/Hyphenopoly/issues/16
 
-### hyphen [String | default: "\u00AD"]
+## hyphen [String | default: "\u00AD"]
 ````
 type: String (a single character!)
 default: "\u00AD" (&shy; | &#173;)
@@ -298,7 +296,7 @@ var Hyphenopoly = {
 ````
 Can be set to something visible for testing and documentation.
 
-### orphanControl
+## orphanControl
 ````
 type: number (1 | 2 | 3)
 default: 1
@@ -324,7 +322,7 @@ There are three stages:
 2. don't hyphenate the last word of an element
 3. don't hyphenate the last word of an element and replace the space before with a no-breaking space
 
-### compound
+## compound
 ````
 type: string ("auto" | "all" | "hyphen")
 default: "hyphen"
