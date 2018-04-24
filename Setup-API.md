@@ -184,51 +184,123 @@ If the text contains _composed_ characters they must be normalised to _precompos
 Since this comes with a performance penalty it is deactivated by default and it's recommended to use _precomposed_ characters in HTML.
 
 ### onHyphenationFailed
+API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
+
+### onHyphenopolyStart [function | default: undefined]
+API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
+
+### onHyphenationDone [function | defalut: undefined]
+API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
+
+### onTimeOut [function | default: (see below)]
+API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
+
+## Class Based Settings
+These settings can be set for each class.
+
+### minWordLength
 ````
-type: function
-default: function (e) {window.console.error("Hyphenopoly.js error", e);}
+type: number
+default: 6
 ````
-Things may go wrong. In this case Hyphenopoly.js calls the `onHyphenationFailed`-function.
+Minimal length of words to be hyphenated.
 ````html
 <script>
 var Hyphenopoly = {
     require: [...],
     paths: [...],
     setup: {
-        onHyphenationFailed: function (e) {
-            window.console.error("Hyphenopoly.js error", e);
-        },
-        classnames: [...]
+        classnames: {
+            "hyphenate": {
+                minWordLength: 6
+            }
+        }
     }
 };
 </script>
 ````
-See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
+### leftmin
+````
+type: number
+default: 0
+````
+Minimal number of characters before the first hyphenation point.
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        classnames: {
+            "hyphenate": {
+                leftmin: 0
+            }
+        }
+    }
+};
+</script>
+````
+Leftmin is provided by the pattern-file but can be overwritten with a larger value.
+If leftmin is smaller than the value from the pattern-file, this has no effect.
 
-### onHyphenopolyStart [function | default: undefined]
+### leftminPerLang:
+Same as leftmin but can be set per language.
+https://github.com/mnater/Hyphenopoly/issues/16
 
-### onHyphenationDone [function | defalut: undefined]
+### rightmin
+````
+type: number
+default: 0
+````
+Minimal number of characters after the last hyphenation point.
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        classnames: {
+            "hyphenate": {
+                rightmin: 0
+            }
+        }
+    }
+};
+</script>
+````
+Rightmin is provided by the pattern-file but can be overwritten with a larger value.
+If rightmin is smaller than the value from the pattern-file, this has no effect.
 
-### onTimeOut [function | default: (see below)]
-
-## Class Based Settings
-These settings can be set for each class.
-
-### minWordLength [number | default: 6]
-
-### leftmin [number | default: 0]
-
-### leftminPerLan: [number | default: 0]
-
-### rightmin [number | default: 0]
-
-### rightminPerLang [number | default: 0]
+### rightminPerLang
+Same as rightmin but can be set per language.
+https://github.com/mnater/Hyphenopoly/issues/16
 
 ### hyphen [String | default: "\u00AD"]
+````
+type: String (a single character!)
+default: "\u00AD" (&shy; | &#173;)
+````
+The hyphen character.
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        classnames: {
+            "hyphenate": {
+                hyphen: "\u00AD"
+            }
+        }
+    }
+};
+</script>
+````
+Can be set to something visible for testing and documentation.
 
 ### orphanControl [number | default: 1]
-
+[todo]
 ### compound [String | default: "hyphen"]
-
+[todo]
 ## Globals
 `Hyphenopoly`
