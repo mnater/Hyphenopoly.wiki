@@ -139,9 +139,49 @@ var Hyphenopoly = {
 </script>
 ````
 
-### safeCopy [boolean | default: true]
+### safeCopy
+````
+type: boolean
+default: true
+````
+Removes soft hyphens from the clipboard.
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        safeCopy: true,
+        classnames: [...]
+    }
+};
+</script>
+````
+To prevent soft hyphens from beeing copied to the clipboard, Hyphenopoly.js registers a `onCopy`-Event on hyphenated elements. When text is copied to the clipboard, this event fires and soft hyphens are removed.
+_It does NOT remove other `hyphen`-characters!_
+This feature is on by default, but it's a hack – disable it if you don't like it.
 
 ### normalize [boolean | default: false]
+````
+type: boolean
+default: false
+````
+Normalize words before hyphenation.
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        normalize: true,
+        classnames: [...]
+    }
+};
+</script>
+````
+The pattern files work with _precomposed_ characters. So an `Å` (LATIN CAPITAL LETTER A WITH RING ABOVE) must not be composed of `A` (LATIN CAPITAL LETTER A) and ` ̊` (COMBINING RING ABOVE) to be recognizable by hyphenation-engine.
+If the text contains _composed_ characters they must be normalised to _precomposed_ characters. If `normalize` is activated and the user agent supports `String.prototype.normalize()` this can happen automatically.
+Since this comes with a performance penalty it is deactivated by default and it's recommended to use _precomposed_ characters in HTML.
 
 ### onHyphenationFailed [function | default: (see below)]
 
