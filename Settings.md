@@ -181,6 +181,9 @@ The pattern files work with _precomposed_ characters. So an `Å` (LATIN CAPITAL 
 If the text contains _composed_ characters they must be normalised to _precomposed_ characters. If `normalize` is activated and the user agent supports `String.prototype.normalize()` this can happen automatically.
 Since this comes with a performance penalty it is deactivated by default and it's recommended to use _precomposed_ characters in HTML.
 
+## exceptions
+[TODO]
+
 ## onHyphenationFailed
 API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
 
