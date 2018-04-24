@@ -161,7 +161,7 @@ To prevent soft hyphens from beeing copied to the clipboard, Hyphenopoly.js regi
 _It does NOT remove other `hyphen`-characters!_
 This feature is on by default, but it's a hack – disable it if you don't like it.
 
-### normalize [boolean | default: false]
+### normalize
 ````
 type: boolean
 default: false
@@ -183,7 +183,27 @@ The pattern files work with _precomposed_ characters. So an `Å` (LATIN CAPITAL 
 If the text contains _composed_ characters they must be normalised to _precomposed_ characters. If `normalize` is activated and the user agent supports `String.prototype.normalize()` this can happen automatically.
 Since this comes with a performance penalty it is deactivated by default and it's recommended to use _precomposed_ characters in HTML.
 
-### onHyphenationFailed [function | default: (see below)]
+### onHyphenationFailed
+````
+type: function
+default: function (e) {window.console.error("Hyphenopoly.js error", e);}
+````
+Things may go wrong. In this case Hyphenopoly.js calls the `onHyphenationFailed`-function.
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        onHyphenationFailed: function (e) {
+            window.console.error("Hyphenopoly.js error", e);
+        },
+        classnames: [...]
+    }
+};
+</script>
+````
+See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
 
 ### onHyphenopolyStart [function | default: undefined]
 
