@@ -16,7 +16,7 @@ var Hyphenopoly = {
     require: [...],
     paths: [...],
     setup: {
-        timeout: 2000,
+        timeout: 1000,
         classnames: [...]
     }
 };
@@ -31,27 +31,79 @@ type: String
 default: "en-us"
 ````
 Sets a fallback language in case no language is set in HTML.
-
 ````html
 <script>
 var Hyphenopoly = {
     require: [...],
     paths: [...],
     setup: {
-        defaultLanguage: "de",
+        defaultLanguage: "en-us",
         classnames: [...]
     }
 };
 </script>
 ````
 To hyphenate a text its language needs to be known to the system (be it native CSS hyphenation or Hyphenopoly.js). Thus the language needs to be set in HTML either for the whole document (`<html lang="...">`) or on the elements.
-Hyphenator.js does a good job here: it searches for a `lang`-tag going up all the parentNodes of the DOM-tree and passes the language down to childNodes. But if no such tag can be found it needs `defaultLanguage`-fall back.
+Hyphenopoly.js does a good job here: it searches for a `lang`-tag going up all the parentNodes of the DOM-tree and passes the language down to childNodes. But if no such tag can be found it needs `defaultLanguage`-fall back.
 
 _It's strongly recommended to set the language in HTML and use `defaultLanguage` only in cases where this wouldn't be possible!_
 
 ### dontHyphenateClass [string | default: "donthyphenate"]
+````
+type: String
+default: "donthyphenate"
+````
+Elements with this class will not be hyphenated by Hyphenopoly.js
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        dontHyphenateClass: "donthyphenate",
+        classnames: [...]
+    }
+};
+</script>
+````
+Hyphenopoly.js hyphenates all elements having a class defined in `classnames` – and it hyphenates their childElements unless they have the `dontHyphenateClass` set.
+````html
+<div class="hyphenate">
+    <p>This text will be hyphenated.</p>
+    <p>This will. <span class="donthyphenate">This will not</span> And this will…</p>
+</div>
+````
 
-### dontHyphenate [object | default: (see below)]
+### dontHyphenate
+````
+type: Object
+default: {
+    video: true,
+    audio: true,
+    script: true,
+    code: true,
+    pre: true,
+    img: true,
+    br: true,
+    samp: true,
+    kbd: true,
+    var: true,
+    abbr: true,
+    acronym: true,
+    sub: true,
+    sup: true,
+    button: true,
+    option: true,
+    label: true,
+    textarea: true,
+    input: true,
+    math: true,
+    svg: true,
+    style: true
+}
+````
+Prevent elements and their content from beeing hyphenated.
+
 
 ### safeCopy [boolean | default: true]
 
