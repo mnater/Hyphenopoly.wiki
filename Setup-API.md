@@ -48,7 +48,7 @@ Hyphenopoly.js does a good job here: it searches for a `lang`-tag going up all t
 
 _It's strongly recommended to set the language in HTML and use `defaultLanguage` only in cases where this wouldn't be possible!_
 
-### dontHyphenateClass [string | default: "donthyphenate"]
+### dontHyphenateClass
 ````
 type: String
 default: "donthyphenate"
@@ -102,8 +102,42 @@ default: {
     style: true
 }
 ````
-Prevent elements and their content from beeing hyphenated.
-
+Elements in this list with a `true`-value and their contents are not hyphenated. Change the value to `false` or delete the line to change this.
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        dontHyphenate: {
+            video: true,
+            audio: true,
+            script: true,
+            code: true,
+            pre: true,
+            img: true,
+            br: true,
+            samp: true,
+            kbd: true,
+            var: true,
+            abbr: true,
+            acronym: true,
+            sub: true,
+            sup: true,
+            button: false, //<--
+            option: true,
+            label: true,
+            textarea: true,
+            input: true,
+            math: true,
+            svg: true,
+            style: true
+        },
+        classnames: [...]
+    }
+};
+</script>
+````
 
 ### safeCopy [boolean | default: true]
 
