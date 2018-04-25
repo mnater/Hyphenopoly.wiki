@@ -27,7 +27,7 @@ paths: {
 Hyphenopoly_Loader.js needs this information to get the resources.
 
 ## setup
-he setup object must at least have one property called classnames: an object containing all CSS classes you want to be hyphenated. Typically these are the same classes you use in CSS to enable hyphenation.
+The setup object must at least have one property called classnames: an object containing all CSS classes you want to be hyphenated. Typically these are the same classes you use in CSS to enable hyphenation.
 ````javascript
 setup: {
     classnames: {
@@ -57,5 +57,4 @@ const Hyphenopoly = {
         }
     }
 }
-
-# Internal fields
+````
