@@ -9,5 +9,5 @@ Welcome to the wiki!
     * [paths](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#paths)
     * [setup](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#setup)
 * Optional fields in [setup](https://github.com/mnater/Hyphenopoly/wiki/Setup)
-  * [Global Settings](https://github.com/mnater/Hyphenopoly/wiki/Settings#global-settings)
-  * [Class Based Settings](https://github.com/mnater/Hyphenopoly/wiki/Settings#class-based-settings)
+  * [Global Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#global-settings)
+  * [Class Based Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#class-based-settings)
