@@ -1,7 +1,4 @@
 These page documents the optional fields in `setup`:
-
-**TOC**
-
 * [Global Settings](#global-settings)
   * [defaultLanguage](#defaultlanguage)
   * [dontHyphenate](#donthyphenate)
