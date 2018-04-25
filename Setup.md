@@ -295,7 +295,7 @@ Can be set to something visible for testing and documentation.
 type: number
 default: 0
 ````
-Minimal number of characters before the first hyphenation point (leftmin). And minimal number of characters after the last hyphenation point.
+Minimal number of characters before the first hyphenation point (leftmin). And minimal number of characters after the last hyphenation point (rightmin).
 ````html
 <script>
 var Hyphenopoly = {
@@ -313,11 +313,33 @@ var Hyphenopoly = {
 </script>
 ````
 Leftmin and rightmin are provided by the pattern-file but can be overwritten with larger values.
-If the value is smaller than the value from the pattern-file, it has no effect.
+If the value is smaller than the value from the pattern-file, it has no effect. `leftmin` and `rightmin` have an effect for the whole class, disregarding of the language of the subelements.
 
 ## leftminPerLang and rightminPerLang:
-Same as leftmin and rightmin but can be set per language.
-https://github.com/mnater/Hyphenopoly/issues/16
+````
+type: object | 0
+default: 0
+````
+While `leftmin` and `rightmin` have an effect on all elements of a certain class, `leftminPerLang` and `rightminPerLang` are language specific.
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        classnames: {
+            "hyphenate": {
+                leftminPerLang: {
+                    "en-us": 3,
+                    "de": 4
+                }
+            }
+        }
+    }
+};
+</script>
+````
+If both (left-/rightmin and left-/rightminPerLanguage) are given, the highest value is respectively taken in account.
 
 ## minWordLength
 ````
