@@ -1,0 +1,61 @@
+Before loading Hyphenopoly_Loader.js initial settings must be provided in a global `Hyphenopoly`-object. This is the only place in global space where Hyphenopoly.js puts data.
+
+# Mandatory fields
+These fields in the `Hyphenopoly`-object must be defined.
+
+## require
+The `require` field must be an object of key-value-pairs, where the keys are language codes and the values are a long word (>=12 characters) in the required language.
+````javascript
+require: {
+    "en-us": "supercalifragilisticexpialidocious",
+    "de": "Silbentrennungsalgorithmus"
+}
+````
+Hyphenopoly_Loader.js feature tests the browser for CSS-hyphenation support of the required languages using the long word.
+If the feature test indicates that the browser doesn't support CSS-hyphenation for at least one language, all necessary ressources will be loaded and Hyphenopoly.js gets executed.
+
+To force the usage of Hyphenopoly.js (e.g. for testing) the special keyword `"FORCEHYPHENOPOLY"` can be used as value.
+
+## paths
+The `paths` field must be an object with two key-value-pairs:
+````javascript
+paths: {
+    patterndir: "../patterns/", //path to the pattern files
+    maindir: "../" //path to the directory where the other ressources are stored
+}
+````
+Hyphenopoly_Loader.js needs this information to get the resources.
+
+## setup
+he setup object must at least have one property called classnames: an object containing all CSS classes you want to be hyphenated. Typically these are the same classes you use in CSS to enable hyphenation.
+````javascript
+setup: {
+    classnames: {
+        "hyphenate": {/*Optional Class Based Settings*/}
+    }
+    /*Optional Global Settings*/
+}
+````
+
+# Optional fields in setup
+See [Setup](https://github.com/mnater/Hyphenopoly/wiki/Setup)
+
+# Putting it all together
+A minimal init could look like this:
+````javascript
+const Hyphenopoly = {
+    require: {
+        "en-us": "supercalifragilisticexpialidocious"
+    },
+    paths: {
+        patterndir: "../patterns/",
+        maindir: "../"
+    },
+    setup: {
+        classnames: {
+            "hyphenate": {}
+        }
+    }
+}
+
+# Internal fields
