@@ -134,7 +134,28 @@ Hyphenopoly.js hyphenates all elements having a class defined in `classnames` ‚Ä
 ````
 
 ## exceptions
-[TODO]
+````
+type: Object
+default: undefined
+````
+Provide exceptions for hyphenation.
+````html
+<script>
+var Hyphenopoly = {
+    require: [...],
+    paths: [...],
+    setup: {
+        exceptions: {
+            "*": "FORTRAN", //excpetions for all languages
+            "en-us": "Web-Assembly, Java-Script" //language-specific exceptions
+        },
+        classnames: [...]
+    }
+};
+</script>
+````
+The exceptions object must contain language-codes as keys (or "*" for all languages). The values must be words separated by `,‚éµ` (comma, space), where a hyphen-minus marks the hyphenation points.
+If the word does not contain a hyphen, it will not be hyphenated by Hyphenopoly.js
 
 ## normalize
 ````
