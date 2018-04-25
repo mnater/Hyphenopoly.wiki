@@ -146,7 +146,7 @@ var Hyphenopoly = {
     paths: [...],
     setup: {
         exceptions: {
-            "*": "FORTRAN", //excpetions for all languages
+            "global": "FORTRAN", //excpetions for all languages
             "en-us": "Web-Assembly, Java-Script" //language-specific exceptions
         },
         classnames: [...]
@@ -154,7 +154,7 @@ var Hyphenopoly = {
 };
 </script>
 ````
-The exceptions object must contain language-codes as keys (or "*" for all languages). The values must be words separated by `,⎵` (comma, space), where a hyphen-minus marks the hyphenation points.
+The exceptions object must contain language-codes as keys (or "global" for all languages). The values must be words separated by `,⎵` (comma, space), where a hyphen-minus marks the hyphenation points.
 If the word does not contain a hyphen, it will not be hyphenated by Hyphenopoly.js
 
 ## normalize
