@@ -1,6 +1,6 @@
 Before loading Hyphenopoly_Loader.js initial settings must be provided in a global `Hyphenopoly`-object. This is the only place in global space where Hyphenopoly.js puts data.
 
-# Mandatory fields
+# Mandatory Fields
 These fields in the `Hyphenopoly`-object must be defined.
 
 ## require
@@ -58,3 +58,6 @@ const Hyphenopoly = {
     }
 }
 ````
+
+# Internal Fields
+If you `console.dir(Hyphenopoly)` you'll see lots of other data that is internally used by Hyphenopoly_Loader.js and Hyphenopoly.js but isn't meant to be changed by the user.
