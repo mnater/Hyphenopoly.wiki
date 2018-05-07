@@ -37,8 +37,11 @@ setup: {
 }
 ````
 
-# Optional fields in setup
+### Optional fields in setup
 See [Setup](https://github.com/mnater/Hyphenopoly/wiki/Setup)
+
+## Events
+See [Events](https://github.com/mnater/Hyphenopoly/wiki/Events)
 
 # Putting it all together
 A minimal init could look like this:
@@ -55,9 +58,18 @@ const Hyphenopoly = {
         classnames: {
             "hyphenate": {}
         }
+    },
+    handleEvent: {
+        hyphenopolyStart: function (e) {
+            console.log(e.msg);
+        },
+        error: function (e) {
+            e.preventDefault(); //don't show error messages in console
+        }
     }
 }
 ````
+
 
 # Internal Fields
 If you `console.dir(Hyphenopoly)` you'll see lots of other data that is internally used by Hyphenopoly_Loader.js and Hyphenopoly.js but isn't meant to be changed by the user.
