@@ -19,6 +19,29 @@ cancellable: true
 Fields: `msg` (error message)
 ````
 
+To silent errors prevent default of this event:
+
+````javascript
+const Hyphenopoly = {
+    require: {
+        //[...]
+    },
+    paths: {
+        //[...]
+    },
+    setup: {
+        classnames: {
+            //[...]
+        }
+    },
+    handleEvent: {
+        error: function (e) {
+            e.preventDefault(); //don't show error messages in console
+        }
+    }
+}
+````
+
 ### contentLoaded-Event
 Handles the DOMContentLoaded internally.
 Can be manually fired if contentChanges to rehyphenate the document.
@@ -27,6 +50,16 @@ Can be manually fired if contentChanges to rehyphenate the document.
 Default-action: runs Hyphenopoly (together with `engineLoaded` and `hpbLoaded`)
 cancellable: false
 Fields: `msg` (list of what has been loaded)
+````
+
+To hyphenate dynamically added content just dispatch the `contentLoaded`-Event after content has been updated:
+
+````javascript
+function getContent() {
+    //do AJAX-stuff
+    //add/change elements
+    Hyphenopoly.events.dispatch("contentLoaded");
+}
 ````
 
 ### engineLoaded-Event
