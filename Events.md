@@ -19,8 +19,9 @@ cancellable: true
 Fields: `msg` (error message)
 ````
 
-### DOMContentLoaded-Event
+### contentLoaded-Event
 Handles the DOMContentLoaded internally.
+Can be manually fired if contentChanges to rehyphenate the document.
 
 ````
 Default-action: runs Hyphenopoly (together with `engineLoaded` and `hpbLoaded`)
