@@ -8,6 +8,7 @@ Welcome to the wiki!
     * [require](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#require)
     * [paths](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#paths)
     * [setup](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#setup)
+    * [events](https://github.com/mnater/Hyphenopoly/wiki/Events)
 * Optional fields in [setup](https://github.com/mnater/Hyphenopoly/wiki/Setup)
   * [Global Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#global-settings)
   * [Class Based Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#class-based-settings)
