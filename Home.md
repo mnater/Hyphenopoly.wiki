@@ -6,6 +6,7 @@ Welcome to the wiki!
 * [Global Hyphenopoly Object](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object)
   * [Mandatory fields](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#mandatory-fields)
     * [require](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#require)
+  * [Optional fields](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#optional-fields)
     * [paths](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#paths)
     * [setup](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#setup)
     * [events](https://github.com/mnater/Hyphenopoly/wiki/Events)
