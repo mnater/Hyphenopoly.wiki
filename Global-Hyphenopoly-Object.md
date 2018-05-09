@@ -16,7 +16,11 @@ If the feature test indicates that the browser doesn't support CSS-hyphenation f
 
 To force the usage of Hyphenopoly.js (e.g. for testing) the special keyword `"FORCEHYPHENOPOLY"` can be used as value.
 
+# Optional Fields
 ## paths
+By default Hyphenopoly looks in `../patterns/` for .hpb-files and in `../` for other resources.
+
+These pathes can be reconfigured:
 The `paths` field must be an object with two key-value-pairs:
 ````javascript
 paths: {
@@ -24,9 +28,12 @@ paths: {
     maindir: "../" //path to the directory where the other ressources are stored
 }
 ````
-Hyphenopoly_Loader.js needs this information to get the resources.
 
 ## setup
+By default Hyphenopoly.js hyphenates elements with the classname `.hyphenate` and sets a FOUHC-timeout of 1000ms.
+
+In most cases you'll need other classnames though.
+
 The setup object must at least have one property called classnames: an object containing all CSS classes you want to be hyphenated. Typically these are the same classes you use in CSS to enable hyphenation.
 ````javascript
 setup: {
@@ -44,25 +51,18 @@ See [Setup](https://github.com/mnater/Hyphenopoly/wiki/Setup)
 See [Events](https://github.com/mnater/Hyphenopoly/wiki/Events)
 
 # Putting it all together
-A minimal init could look like this:
+A typical init could look like this:
 ````javascript
 const Hyphenopoly = {
     require: {
         "en-us": "supercalifragilisticexpialidocious"
     },
-    paths: {
-        patterndir: "../patterns/",
-        maindir: "../"
-    },
     setup: {
         classnames: {
-            "hyphenate": {}
+            "text": {}
         }
     },
     handleEvent: {
-        hyphenopolyStart: function (e) {
-            console.log(e.msg);
-        },
         error: function (e) {
             e.preventDefault(); //don't show error messages in console
         }
