@@ -26,14 +26,6 @@ const Hyphenopoly = {
     require: {
         //[...]
     },
-    paths: {
-        //[...]
-    },
-    setup: {
-        classnames: {
-            //[...]
-        }
-    },
     handleEvent: {
         error: function (e) {
             e.preventDefault(); //don't show error messages in console
