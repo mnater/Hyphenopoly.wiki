@@ -14,7 +14,7 @@ require: {
 Hyphenopoly_Loader.js feature tests the browser for CSS-hyphenation support of the required languages using the long word.
 If the feature test indicates that the browser doesn't support CSS-hyphenation for at least one language, all necessary ressources will be loaded and Hyphenopoly.js gets executed.
 
-To force the usage of Hyphenopoly.js (e.g. for testing) the special keyword `"FORCEHYPHENOPOLY"` can be used as value.
+To force the usage of Hyphenopoly.js (e.g. for testing or if you prefer to use your own patterns) the special keyword `"FORCEHYPHENOPOLY"` can be used as value. Note: Disable CSS-hyphenation while using `"FORCEHYPHENOPOLY"`.
 
 # Optional Fields
 ## paths
