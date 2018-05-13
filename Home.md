@@ -3,6 +3,10 @@ Hyphenopoly.js is a JavaScript-polyfill for hyphenation in HTML.
 Welcome to the wiki!
 ***
 **Table of Contents**
+* [Download for deployment](https://github.com/mnater/Hyphenopoly/wiki/Download,-install-and-setup-for-deployment)
+  * [Notes](https://github.com/mnater/Hyphenopoly/wiki/Download,-install-and-setup-for-deployment#general-notes)
+  * [GitHub](https://github.com/mnater/Hyphenopoly/wiki/Download,-install-and-setup-for-deployment#using-github)
+  * [npm](https://github.com/mnater/Hyphenopoly/wiki/Download,-install-and-setup-for-deployment#using-npmjs)
 * [Global Hyphenopoly Object](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object)
   * [Mandatory fields](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#mandatory-fields)
     * [require](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#require)
