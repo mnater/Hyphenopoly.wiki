@@ -17,3 +17,4 @@ Welcome to the wiki!
 * Optional fields in [setup](https://github.com/mnater/Hyphenopoly/wiki/Setup)
   * [Global Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#global-settings)
   * [Class Based Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#class-based-settings)
+* [Events](https://github.com/mnater/Hyphenopoly/wiki/Events)
