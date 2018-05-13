@@ -1,0 +1,32 @@
+# General notes
+
+## Minifying
+While the .wasm and .hpb files are already compact by design, the .js files are not minified. I highly recommend to use one of the es6-savy JavaScript minifier tools.
+
+## Compression
+All files have good compression rates when using gzip, deflate and the like. You may need to configure your server to be able to compress `.hpb`-files though!
+
+## es6
+Hyphenopoly_Loader.js and Hyphenopoly.js use some basic es6-syntax (`let`, `const`, etc. not the fancy stuff). If for some reason you need es5-syntax use [babel](http://babeljs.io) to transpile the scripts.
+
+## node
+Hyphenopoly is designed for use in browsers. There's nothing you can `import` or `require()` in node.js
+
+Let me now, if you have a use case for hyphenation in node.js
+
+# Using GitHub
+1. Go to https://github.com/mnater/Hyphenopoly/releases/latest and download the latest stable version (don't be afraid of the name `Source code`).
+2. Unpack the package and copy the following files and folders to your server:
+    * `Hyphenopoly_Loader.js`
+    * `Hyphenopoly.js`
+    * `hyphenEngine.asm.js`
+    * `hyphenEnginge.wasm`
+    * `patterns/`
+
+    (Of course you can delete the patterns for the language you won't need.)
+3. Then follow the instructions on https://github.com/mnater/Hyphenopoly#usage
+ 
+# Using npm.js
+1. `npm i hyphenopoly`
+2. Tell Hyphenopoly where to find the files: https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#paths
+3. Follow the instructions on https://github.com/mnater/Hyphenopoly#usage (don't forget to adapt the paths)
