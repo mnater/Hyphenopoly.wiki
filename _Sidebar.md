@@ -1,4 +1,4 @@
-# Ordered Pages
+# Manual
 
 1. [TOC](https://github.com/mnater/Hyphenopoly/wiki)
 2. [Deploy](https://github.com/mnater/Hyphenopoly/wiki/Download,-install-and-setup-for-deployment)
