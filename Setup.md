@@ -267,7 +267,7 @@ There are three possible values:
 
 **"hyphen":** don't hyphenate the parts but insert a zero-width space after the hyphen: `computer-|aided`
 
-## hyphen [String | default: "\u00AD"]
+## hyphen
 ````
 type: String (a single character!)
 default: "\u00AD" (&shy; | &#173;)
