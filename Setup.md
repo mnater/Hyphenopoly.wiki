@@ -222,18 +222,6 @@ var Hyphenopoly = {
 To prevent a _Flash Of Unhyphenated Content (FOUHC)_ Hyphenopoly_Loader.js hides text to be hyphenated until hyphenation is done. If something goes wrong (e.g. a ressource didn't load correctly) this timeout saves us from an empty page. The timeout is cleared when hyphenation succeeds.
 If the timeout kicks in, the `onTimeOut`event is fired.
 
-## onHyphenationFailed
-API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
-
-## onHyphenopolyStart [function | default: undefined]
-API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
-
-## onHyphenationDone [function | defalut: undefined]
-API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
-
-## onTimeOut [function | default: (see below)]
-API will change. See [https://github.com/mnater/Hyphenopoly/issues/15](https://github.com/mnater/Hyphenopoly/issues/15)
-
 # Class Based Settings
 These settings can be set for each class.
 
