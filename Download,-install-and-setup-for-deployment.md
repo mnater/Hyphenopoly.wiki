@@ -3,7 +3,7 @@
 ## Minifying
 While the .wasm and .hpb files are already compact by design, the .js files are not minified. I highly recommend to use one of the es6-savy JavaScript minifier tools.
 
-If you [installed Hyphenopoly with npm](#using-npmjs) run `npm run minify` to create a directory called `min` that containes a full set of minified files (and the test suite) minified with `uglify-es`.
+If you [installed Hyphenopoly with npm](#using-npmjs) run `npm run minify` to create a directory called `min` that contains a full set of minified files (and the test suite) minified with `uglify-es`.
 
 ## Compression
 All files have good compression rates when using gzip, deflate and the like. You may need to configure your server to be able to compress `.hpb`-files though!
