@@ -29,6 +29,9 @@ paths: {
 }
 ````
 
+## cacheFeatureTests
+See (cacheFeatureTests)[https://github.com/mnater/Hyphenopoly/wiki/cacheFeatureTests]
+
 ## setup
 By default Hyphenopoly.js hyphenates elements with the classname `.hyphenate` and sets a FOUHC-timeout of 1000ms.
 
