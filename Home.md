@@ -2,7 +2,7 @@ Hyphenopoly.js is a JavaScript-polyfill for hyphenation in HTML.
 
 Welcome to the wiki!
 ***
-**Table of Contents**
+**In the browser – Hyphenopoly_Loader.js & Hyphenopoly.js**
 * [Download for deployment](https://github.com/mnater/Hyphenopoly/wiki/Download,-install-and-setup-for-deployment)
   * [Notes](https://github.com/mnater/Hyphenopoly/wiki/Download,-install-and-setup-for-deployment#general-notes)
   * [GitHub](https://github.com/mnater/Hyphenopoly/wiki/Download,-install-and-setup-for-deployment#using-github)
@@ -14,8 +14,11 @@ Welcome to the wiki!
     * [paths](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#paths)
     * [setup](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#setup)
     * [events](https://github.com/mnater/Hyphenopoly/wiki/Events)
+    * [cacheFeatureTests](https://github.com/mnater/Hyphenopoly/wiki/cacheFeatureTests)
 * Optional fields in [setup](https://github.com/mnater/Hyphenopoly/wiki/Setup)
   * [Global Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#global-settings)
   * [Class Based Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#class-based-settings)
 * [Events](https://github.com/mnater/Hyphenopoly/wiki/Events)
 * [Hyphenation Errors](https://github.com/mnater/Hyphenopoly/wiki/Coping-with-hyphenation-errors)
+
+**In node.js – hyphenopoly.module.js**

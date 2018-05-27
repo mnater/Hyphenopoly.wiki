@@ -12,7 +12,7 @@ All files have good compression rates when using gzip, deflate and the like. You
 Hyphenopoly_Loader.js and Hyphenopoly.js use some basic es6-syntax (`let`, `const`, etc. not the fancy stuff). If for some reason you need es5-syntax use [babel](http://babeljs.io) to transpile the scripts.
 
 ## node
-Hyphenopoly is designed for use in browsers. There's nothing you can `import` or `require()` in node.js
+Hyphenopoly_Loader.js and Hyphenopoly.js is designed for use in browsers. For usage in node.js see: [node module](https://github.com/mnater/Hyphenopoly/wiki/hyphenopoly-module)
 
 Let me now, if you have a use case for hyphenation in node.js
 

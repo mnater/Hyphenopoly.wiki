@@ -1,0 +1,108 @@
+# node.js module
+
+The Hyphenopoly-package contains a file called `hyphenopoly.module.js`.
+This module provides hyphenation for node.js applications.
+
+## Install
+
+````
+npm install hyphenopoly@^2.0.0
+````
+
+## Usage
+
+One language:
+
+````javascript
+const Hyphenopoly = require("hyphenopoly");
+
+const textHyphenators = Hyphenopoly.config({
+    "require": ["en-us"],
+    "hyphen": "•"
+});
+
+textHyphenators.then(
+    function ff(hyphenateText) {
+        console.log(hyphenateText("Hyphenation enhances justification."));
+    }
+).catch(
+    function err(e) {
+        console.log(e);
+    }
+);
+````
+
+More then one language:
+
+````javascript
+const Hyphenopoly = require("hyphenopoly");
+
+const textHyphenators = Hyphenopoly.config({
+    "require": ["de", "en-us"],
+    "hyphen": "•"
+});
+
+textHyphenators.get("de").then(
+    function ff(hyphenateText) {
+        console.log(hyphenateText("Silbentrennung verbessert den Blocksatz."));
+    }
+);
+
+textHyphenators.get("en-us").then(
+    function ff(hyphenateText) {
+        console.log(hyphenateText("Hyphenation enhances justification."));
+    }
+);
+````
+
+## Configuration
+
+The `.config`-method takes an object as argument:
+
+Defaults:
+````javascript
+{
+    "compound": "hyphen",
+    "exceptions": {},
+    "hyphen": String.fromCharCode(173),
+    "leftmin": 0,
+    "minWordLength": 6,
+    "normalize": false,
+    "orphanControl": 1,
+    "paths": {
+        "maindir": `${__dirname}/`,
+        "patterndir": `${__dirname}/patterns/
+    },
+    "require": [],
+    "rightmin": 0
+}
+````
+
+The only option that Must be set is `require` which takes an array of language-tags.
+
+For documentation about the other options see the `Hyphenopoly.js`-documentation:
+
+- [compound](https://github.com/mnater/Hyphenopoly/wiki/Setup#compound)
+- [exceptions](https://github.com/mnater/Hyphenopoly/wiki/Setup#exceptions)
+- [hyphen](https://github.com/mnater/Hyphenopoly/wiki/Setup#hyphen)
+- [leftmin](https://github.com/mnater/Hyphenopoly/wiki/Setup#leftmin-and-rightmin)
+- [minWordLength](https://github.com/mnater/Hyphenopoly/wiki/Setup#minwordlength)
+- [normalize](https://github.com/mnater/Hyphenopoly/wiki/Setup#normalize)
+- [orphanControl](https://github.com/mnater/Hyphenopoly/wiki/Setup#orphancontrol)
+- [paths](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#paths)
+- [rightmin](https://github.com/mnater/Hyphenopoly/wiki/Setup#leftmin-and-rightmin)
+
+## Performance
+
+On my machine with node.js 10.0.1:
+
+| module        | setup         | hyphenate 100 de words |
+| ------------- | -------------:| ----------------------:|
+| _hyphenopoly_ | _12ms_        | _2ms_                  |
+| hyphen        | 40ms          | 370ms                  |
+| hypher        | 70ms          | 3ms                    |
+
+
+
+
+
