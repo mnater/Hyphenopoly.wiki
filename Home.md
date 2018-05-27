@@ -22,3 +22,4 @@ Welcome to the wiki!
 * [Hyphenation Errors](https://github.com/mnater/Hyphenopoly/wiki/Coping-with-hyphenation-errors)
 
 **In node.js – hyphenopoly.module.js**
+* [hyphenopoly.module](https://github.com/mnater/Hyphenopoly/wiki/Node-Module)
