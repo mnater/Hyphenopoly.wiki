@@ -12,7 +12,7 @@ browser occasionally gets updated.
 
 Because the law in some contries require a user opt-in or opt-out or whatever if you store
 data on the client, `cacheFeatureTests` is deactivated by default and has to be activated
-explicitely by hand:
+explicitely by hand in the [`Hyphenopoly` global object](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object):
 ````javascript
 const Hyphenopoly = {
     require: {...},
