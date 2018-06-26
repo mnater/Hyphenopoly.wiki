@@ -32,6 +32,7 @@ In your `Hyphenopoly`-directory run `npm install`. This will install the devDepe
 This will install:
 * [eslint](https://eslint.org)
 * [uglify-es](https://github.com/mishoo/UglifyJS2/tree/harmony)
+* [tap](https://www.npmjs.com/package/tap)
 and their dependencies.
 
 ### Install 3rd-party software
@@ -45,5 +46,7 @@ This will install and compile:
 With the tools mentioned above installed you can run the following scripts:
 
 * `npm prepare` – recreates a minified subset of the files in the `min`-directory.
-* `npm test` – runs eslint and opens a browser and runs the test suite.
+* `npm test` – runs the tap tests for Hyphenopoly.module.js
+* `npm run test suite` – opens a browser and runs the test suite
+* `npm run lint` – runs the linter on all .js files
 * `npm run-script compilewasm` - compiles `hyphenEngine.asm.js` to `hyphenEngine.wasm`
