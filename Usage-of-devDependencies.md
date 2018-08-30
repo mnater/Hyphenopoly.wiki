@@ -31,8 +31,9 @@ In your `Hyphenopoly`-directory run `npm install`. This will install the devDepe
 
 This will install:
 * [eslint](https://eslint.org)
-* [uglify-es](https://github.com/mishoo/UglifyJS2/tree/harmony)
+* [terser](https://github.com/fabiosantoscode/terser)
 * [tap](https://www.npmjs.com/package/tap)
+
 and their dependencies.
 
 ### Install 3rd-party software
