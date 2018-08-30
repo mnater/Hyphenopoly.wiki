@@ -29,6 +29,21 @@ paths: {
 }
 ````
 
+<!--
+## fallbacks
+(new in Version 2.4.0)
+
+In cases where patterns for a given language are not (yet) available but patterns of an other language can be used, a fallback can be defined.
+
+E.g. for `en-au` you'd like to use `en-gb` patterns:
+
+````javascript
+fallbacks: {
+    "en-au": "en-gb"
+}
+````
+-->
+
 ## cacheFeatureTests
 See [cacheFeatureTests](https://github.com/mnater/Hyphenopoly/wiki/cacheFeatureTests)
 
