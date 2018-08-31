@@ -35,11 +35,19 @@ paths: {
 
 In cases where patterns for a given language are not (yet) available but patterns of an other language can be used, a fallback can be defined.
 
-E.g. for `en-au` you'd like to use `en-gb` patterns:
+E.g. for `en-au` you'd like to use `en-gb` patterns and `en-us` for `en`:
 
 ````javascript
-fallbacks: {
-    "en-au": "en-gb"
+const Hyphenopoly = {
+    require: {
+        "en-au": "FORCEHYPHENOPOLY", //or a long string
+        "en": "FORCEHYPHENOPOLY"     //or a long string
+    },
+    fallbacks: {
+        "en-au": "en-gb",            //use en-gb for en-au
+        "en": "en-us".               //use en-us for en
+    },
+    setup: { ... }
 }
 ````
 -->
