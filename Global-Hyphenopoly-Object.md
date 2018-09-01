@@ -29,7 +29,6 @@ paths: {
 }
 ````
 
-<!--
 ## fallbacks
 (new in Version 2.4.0)
 
@@ -50,7 +49,6 @@ const Hyphenopoly = {
     setup: { ... }
 }
 ````
--->
 
 ## cacheFeatureTests
 See [cacheFeatureTests](https://github.com/mnater/Hyphenopoly/wiki/cacheFeatureTests)
