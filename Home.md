@@ -19,6 +19,7 @@ Welcome to the wiki!
   * [Global Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#global-settings)
   * [Class Based Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#class-based-settings)
 * [Events](https://github.com/mnater/Hyphenopoly/wiki/Events)
+* [Hyphenators](https://github.com/mnater/Hyphenopoly/wiki/Hyphenators)
 * [Hyphenation Errors](https://github.com/mnater/Hyphenopoly/wiki/Coping-with-hyphenation-errors)
 
 **In node.js – hyphenopoly.module.js**
