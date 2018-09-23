@@ -74,6 +74,10 @@ See [Setup](https://github.com/mnater/Hyphenopoly/wiki/Setup)
 ## Events
 See [Events](https://github.com/mnater/Hyphenopoly/wiki/Events)
 
+## Hyphenate manually
+(new in Version 2.5.0)
+See [Hyphenators](https://github.com/mnater/Hyphenopoly/wiki/Hyphenators)
+
 # Putting it all together
 A typical init could look like this:
 ````javascript
