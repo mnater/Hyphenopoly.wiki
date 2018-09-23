@@ -56,7 +56,7 @@ In the example above we enforced Hyphenopoly_Loader.js to use Hyphenopoly.js for
                     hyphen: "|"
                 }
             }
-        },
+        }
     };
 </script>
 <script src="../Hyphenopoly_Loader.js"></script>
@@ -69,5 +69,41 @@ In the example above we enforced Hyphenopoly_Loader.js to use Hyphenopoly.js for
 ````
 
 In the example a `string` is handed over to the `hyphenator` which returns a hyphenated string according to the settings for the `classname`. If no `classname` is defined it defaults to `"hyphenate"`.
+
+### Use `Hyphenopoly.hyphenators` for DOM-Elements
+When handing over a HTMLELEMENT instead of a string `hyphenators` directly hyphenate the contents of a HTMLElement and return nothing (`undefined`).
+
+````html
+<html>
+<head>
+<script>
+    var Hyphenopoly = {
+        require: {
+            "en-us": "FORCEHYPHENOPOLY",
+            "de": "Silbentrennungsalgorithmus"
+        },
+        setup: {
+            classnames: {
+                "hyphenate": {
+                    hyphen: "•"
+                }
+            }
+        }
+    };
+</script>
+<script src="../Hyphenopoly_Loader.js"></script>
+<script>
+    Hyphenopoly.hyphenators["en-us"].then((hyphenator_en) => {
+        hyphenator_en(document.getElementById("hyphenateme"));
+    })
+</script>
+</head>
+<body>
+    <div id="hyphenateme">Supercalifragilisticexpialidocious</div>
+<!--becomes -->
+<!--<div id="hyphenateme">Su•per•cal•ifrag•ilis•tic•ex•pi•ali•do•cious</div>-->
+</body>
+</html>
+````
 
 
