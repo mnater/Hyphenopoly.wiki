@@ -102,7 +102,8 @@ On my machine with node.js 10.0.1:
 | hyphen        | 40ms          | 370ms                  |
 | hypher        | 70ms          | 3ms                    |
 
-
+## Browserify
+See https://github.com/mnater/Hyphenopoly/wiki/browserify
 
 
 
