@@ -6,4 +6,4 @@ Allthough browserifying `hyphenator.module.js` maybe tempting I wouldn't recomma
 2. In `hyphenopoly.module.js` change the `readFile`-function to use `http` (somewhere around lines 60-94). The new function is already there – just uncomment it…
 3. [install browserify](https://github.com/browserify/browserify#install)
 4. Run `browserify example.js -o exmplbrowser.js`. This will create a new file called `exmplbrowser.js` containing `hyphenopoly.module.js` and lots of shimming code.
-5. Include this file in your webpage `<script src="exmplbrowser.js"></script>
+5. Include this file in your webpage `<script src="exmplbrowser.js"></script>`
