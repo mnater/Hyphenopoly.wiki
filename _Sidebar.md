@@ -9,3 +9,4 @@
 4. [Incorrect Hyphenation](https://github.com/mnater/Hyphenopoly/wiki/Coping-with-hyphenation-errors)
 5. [dev tools](https://github.com/mnater/Hyphenopoly/wiki/Usage-of-devDependencies)
 6. [node module](https://github.com/mnater/Hyphenopoly/wiki/Node-Module)
+    1. [browserify](https://github.com/mnater/Hyphenopoly/wiki/browserify)
