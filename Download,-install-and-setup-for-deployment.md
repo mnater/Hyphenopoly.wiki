@@ -26,7 +26,7 @@ Let me now, if you have a use case for hyphenation in node.js
     * `patterns/`
 
     (Of course you can delete the patterns for the language you won't need.)
-3. Then follow the instructions on https://github.com/mnater/Hyphenopoly#usage
+3. Then follow the instructions on https://github.com/mnater/Hyphenopoly#usage-browser
  
 # Using npm.js
 1. Run `npm i hyphenopoly` in your project folder
