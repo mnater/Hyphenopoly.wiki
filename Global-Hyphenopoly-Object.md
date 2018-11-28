@@ -14,6 +14,8 @@ require: {
 Hyphenopoly_Loader.js feature tests the browser for CSS-hyphenation support of the required languages using the long word.
 If the feature test indicates that the browser doesn't support CSS-hyphenation for at least one language, all necessary ressources will be loaded and Hyphenopoly.js gets executed.
 
+Use this to test support for every language used on the current page. If e.g. the language of the page is `lang="de-DE"` you must require `de-de` (case doesn't matter). For languages that aren't in the patterns directory a fallback must be defined (see below).
+
 To force the usage of Hyphenopoly.js (e.g. for testing or if you prefer to use your own patterns) the special keyword `"FORCEHYPHENOPOLY"` can be used as value. Note: Disable CSS-hyphenation while using `"FORCEHYPHENOPOLY"`.
 
 # Optional Fields
@@ -32,19 +34,21 @@ paths: {
 ## fallbacks
 (new in Version 2.4.0)
 
-In cases where patterns for a given language are not (yet) available but patterns of an other language can be used, a fallback can be defined.
+In some cases a fallback-language need to be defined:
+  * patterns for a given language are not (yet) available but patterns of an other language can be used.
+  * the language on the webpage has a region tag.
 
-E.g. for `en-au` you'd like to use `en-gb` patterns and `en-us` for `en`:
+E.g. you'd like to use `en-gb` patterns for `en-au` and `de` for `de-DE`:
 
 ````javascript
 const Hyphenopoly = {
     require: {
         "en-au": "FORCEHYPHENOPOLY", //or a long string
-        "en": "FORCEHYPHENOPOLY"     //or a long string
+        "de-DE": "FORCEHYPHENOPOLY"     //or a long string
     },
     fallbacks: {
         "en-au": "en-gb",            //use en-gb for en-au
-        "en": "en-us".               //use en-us for en
+        "de-DE": "de".               //use de for de-DE
     },
     setup: { ... }
 }
