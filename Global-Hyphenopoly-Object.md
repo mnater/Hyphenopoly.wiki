@@ -60,6 +60,25 @@ See [cacheFeatureTests](https://github.com/mnater/Hyphenopoly/wiki/cacheFeatureT
 ## setup
 By default Hyphenopoly.js hyphenates elements with the classname `.hyphenate` and sets a FOUHC-timeout of 1000ms.
 
+### New with version 2.6.0: selectors
+
+With version 2.6.0 Hyphenopoly introduced `selectors`. With selectors elements can be selected very precicely without the need of adding classes to the HTML. The selectors-object is a list of key-value-pairs where the key is a selector and the value is an object of settings specific to the selected elements.
+
+````javascript
+setup: {
+    selectors: {
+        "p": {}, // This selects all <p> elements for hyphenation with default settings
+        ".content, .title": { // This selects all elements with class .content and .title and sets minWordLength to 4 for these elements
+            minWordLength: 4
+        }
+    }
+}
+````
+See (CSS-Selectors on MDN)[https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors] for a complete reference on CSS-Selectors.
+
+
+
+### Deprecated: classnames
 In most cases you'll need other classnames though.
 
 The setup object must at least have one property called classnames: an object containing all CSS classes you want to be hyphenated. Typically these are the same classes you use in CSS to enable hyphenation.
@@ -71,6 +90,7 @@ setup: {
     /*Optional Global Settings*/
 }
 ````
+If a project contains `classnames` in `setup` they are converted to selectors.
 
 ### Optional fields in setup
 See [Setup](https://github.com/mnater/Hyphenopoly/wiki/Setup)
@@ -90,8 +110,8 @@ const Hyphenopoly = {
         "en-us": "supercalifragilisticexpialidocious"
     },
     setup: {
-        classnames: {
-            "text": {}
+        selectors: {
+            ".text": {}
         }
     },
     handleEvent: {

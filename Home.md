@@ -17,7 +17,7 @@ Welcome to the wiki!
     * [cacheFeatureTests](https://github.com/mnater/Hyphenopoly/wiki/cacheFeatureTests)
 * Optional fields in [setup](https://github.com/mnater/Hyphenopoly/wiki/Setup)
   * [Global Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#global-settings)
-  * [Class Based Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#class-based-settings)
+  * [Selector Based Settings](https://github.com/mnater/Hyphenopoly/wiki/Setup#selector-based-settings)
 * [Events](https://github.com/mnater/Hyphenopoly/wiki/Events)
 * [Hyphenators](https://github.com/mnater/Hyphenopoly/wiki/Hyphenators)
 * [Hyphenation Errors](https://github.com/mnater/Hyphenopoly/wiki/Coping-with-hyphenation-errors)

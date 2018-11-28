@@ -24,8 +24,8 @@ Use a visible hyphen character to display all hyphen opportunities:
 var Hyphenopoly = {
     require: [...],
     setup: {
-        classnames: {
-            "hyphenate": {
+        selectors: {
+            ".hyphenate": {
                 hyphen: "•"
             }
         }
@@ -56,12 +56,12 @@ Hyphenopoly.js has an API for hyphenation exceptions: https://github.com/mnater/
 ````javascript
 <script>
 var Hyphenopoly = {
-    require: [...],
+    require: {...},
     setup: {
         exceptions: {
             "en-us": "desert, dic-tion-ary, dic-tion-aries, blog-o-sphere" //language-specific exceptions
         },
-        classnames: [...]
+        selectors: {...}
     }
 };
 </script>

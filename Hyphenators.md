@@ -32,9 +32,9 @@ Hyphenopoly_Loader.js creates a [Promise](https://developer.mozilla.org/en-US/do
 In the example above we enforced Hyphenopoly_Loader.js to use Hyphenopoly.js for `en-us`. Since the UA seems to support CSS3-hyphens for french `Hyphenopoly.hyphenators` only contain a Promise for a `en-us`-hyphenator.
 
 ### Use `Hyphenopoly.hyphenators` for Strings
-`hyphenators` are Promises. They are resolved as soon as everything necessary is loaded and ready (or rejected when something goes wrong). `hyphenators` resolve to a language specific function (a `hyphenator`) that hyphenates its input according to the settings for classname (default: `hyphenate`):
+`hyphenators` are Promises. They are resolved as soon as everything necessary is loaded and ready (or rejected when something goes wrong). `hyphenators` resolve to a language specific function (a `hyphenator`) that hyphenates its input according to the settings for selectors (default: `.hyphenate`):
 
-`function hyphenator({string|DOM-Element}, [Optional: classname="hyphenate"]) => {string|undefined}`
+`function hyphenator({string|DOM-Element}, [Optional: selector=".hyphenate"]) => {string|undefined}`
 
 ````html
 <script>
@@ -48,7 +48,7 @@ In the example above we enforced Hyphenopoly_Loader.js to use Hyphenopoly.js for
             patterndir: "../patterns/"
         },
         setup: {
-            classnames: {
+            selectors: {
                 "hyphenate": {
                     hyphen: "•"
                 },
@@ -68,7 +68,7 @@ In the example above we enforced Hyphenopoly_Loader.js to use Hyphenopoly.js for
 </script>
 ````
 
-In the example a `string` is handed over to the `hyphenator` which returns a hyphenated string according to the settings for the `classname`. If no `classname` is defined it defaults to `"hyphenate"`.
+In the example a `string` is handed over to the `hyphenator` which returns a hyphenated string according to the settings for the `selector`. If no `selector` is defined it defaults to `".hyphenate"`.
 
 ### Use `Hyphenopoly.hyphenators` for DOM-Elements
 When handing over a HTMLELEMENT instead of a string `hyphenators` directly hyphenate the contents of a HTMLElement and return nothing (`undefined`).
@@ -83,7 +83,7 @@ When handing over a HTMLELEMENT instead of a string `hyphenators` directly hyphe
             "de": "Silbentrennungsalgorithmus"
         },
         setup: {
-            classnames: {
+            selectors: {
                 "hyphenate": {
                     hyphen: "•"
                 }

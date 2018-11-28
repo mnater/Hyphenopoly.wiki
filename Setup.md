@@ -7,7 +7,7 @@ These page documents the optional fields in `setup`:
   * [normalize](#normalize)
   * [safeCopy](#safecopy)
   * [timeout](#timeout)
-* [Class Based Settings](#class-based-settings)
+* [Selector Based Settings](#selector-based-settings)
   * [compound](#compound)
   * [hyphen](#hyphen)
   * [leftmin and rightmin](#leftmin-and-rightmin)
@@ -16,7 +16,7 @@ These page documents the optional fields in `setup`:
   * [orphanControl](#orphancontrol)
 
 # Global Settings
-These settings apply to Hyphenopoly in general, independent of the class of the hyphenated elements.
+These settings apply to Hyphenopoly in general.
 
 ## defaultLanguage
 ````
@@ -27,11 +27,11 @@ Sets a fallback language in case no language is set in HTML.
 ````html
 <script>
 var Hyphenopoly = {
-    require: [...],
-    paths: [...],
+    require: {...},
+    paths: {...},
     setup: {
         defaultLanguage: "en-us",
-        classnames: [...]
+        selectors: {...}
     }
 };
 </script>
@@ -100,7 +100,7 @@ var Hyphenopoly = {
             svg: true,
             style: true
         },
-        classnames: [...]
+        selectors: {...}
     }
 };
 </script>
@@ -119,15 +119,15 @@ var Hyphenopoly = {
     paths: [...],
     setup: {
         dontHyphenateClass: "donthyphenate",
-        classnames: [...]
+        selectors: {...}
     }
 };
 </script>
 ````
-Hyphenopoly.js hyphenates all elements having a class defined in `classnames` – and it hyphenates their childElements unless they have the `dontHyphenateClass` set.
+Hyphenopoly.js hyphenates all elements that match the selectors defined in `selectors` – and it hyphenates their childElements unless they have the `dontHyphenateClass` set.
 ````html
 <div class="hyphenate">
-    <p>This text will be hyphenated.</p>
+    <p>This text will be hyphenated by default.</p>
     <p>This will. <span class="donthyphenate">This will not</span> And this will…</p>
 </div>
 ````
@@ -141,14 +141,14 @@ Provide exceptions for hyphenation.
 ````html
 <script>
 var Hyphenopoly = {
-    require: [...],
-    paths: [...],
+    require: {...},
+    paths: {...},
     setup: {
         exceptions: {
             "global": "FORTRAN", //excpetions for all languages
             "en-us": "Web-Assembly, Java-Script" //language-specific exceptions
         },
-        classnames: [...]
+        selectors: {...}
     }
 };
 </script>
@@ -165,11 +165,11 @@ Normalize words before hyphenation.
 ````html
 <script>
 var Hyphenopoly = {
-    require: [...],
-    paths: [...],
+    require: {...},
+    paths: {...},
     setup: {
         normalize: true,
-        classnames: [...]
+        selectors: {...}
     }
 };
 </script>
@@ -187,11 +187,11 @@ Removes soft hyphens from the clipboard.
 ````html
 <script>
 var Hyphenopoly = {
-    require: [...],
-    paths: [...],
+    require: {...},
+    paths: {...},
     setup: {
         safeCopy: true,
-        classnames: [...]
+        selectors: {...}
     }
 };
 </script>
@@ -210,11 +210,11 @@ Sets a timeout in ms after which in case of a failure Hyphenopoly stops executin
 ````html
 <script>
 var Hyphenopoly = {
-    require: [...],
-    paths: [...],
+    require: {...},
+    paths: {...},
     setup: {
         timeout: 1000,
-        classnames: [...]
+        selectors: {...}
     }
 };
 </script>
@@ -222,8 +222,8 @@ var Hyphenopoly = {
 To prevent a _Flash Of Unhyphenated Content (FOUHC)_ Hyphenopoly_Loader.js hides text to be hyphenated until hyphenation is done. If something goes wrong (e.g. a ressource didn't load correctly) this timeout saves us from an empty page. The timeout is cleared when hyphenation succeeds.
 If the timeout kicks in, the `onTimeOut`event is fired.
 
-# Class Based Settings
-These settings can be set for each class.
+# Selector Based Settings
+These settings can be set for each set of elements that are matched by the given selector.
 
 ## compound
 ````
@@ -234,11 +234,11 @@ Define how compound words (words containing a hyphen) will be treated.
 ````html
 <script>
 var Hyphenopoly = {
-    require: [...],
-    paths: [...],
+    require: {...},
+    paths: {...},
     setup: {
-        classnames: {
-            "hyphenate": {
+        selectors: {
+            ".hyphenate": {
                 compound: "hyphen"
             }
         }
@@ -264,11 +264,11 @@ The hyphen character.
 ````html
 <script>
 var Hyphenopoly = {
-    require: [...],
-    paths: [...],
+    require: {...},
+    paths: {...},
     setup: {
-        classnames: {
-            "hyphenate": {
+        selectors: {
+            ".hyphenate": {
                 hyphen: "\u00AD"
             }
         }
@@ -287,11 +287,11 @@ Minimal number of characters before the first hyphenation point (leftmin). And m
 ````html
 <script>
 var Hyphenopoly = {
-    require: [...],
-    paths: [...],
+    require: {...},
+    paths: {...},
     setup: {
-        classnames: {
-            "hyphenate": {
+        selectors: {
+            ".hyphenate": {
                 leftmin: 0,
                 rightmin: 0
             }
@@ -301,22 +301,22 @@ var Hyphenopoly = {
 </script>
 ````
 Leftmin and rightmin are provided by the pattern-file but can be overwritten with larger values.
-If the value is smaller than the value from the pattern-file, it has no effect. `leftmin` and `rightmin` have an effect for the whole class, disregarding of the language of the subelements.
+If the value is smaller than the value from the pattern-file, it has no effect. `leftmin` and `rightmin` have an effect for the whole set of elements, disregarding the language of the subelements.
 
 ## leftminPerLang and rightminPerLang:
 ````
 type: object | 0
 default: 0
 ````
-While `leftmin` and `rightmin` have an effect on all elements of a certain class, `leftminPerLang` and `rightminPerLang` are language specific.
+While `leftmin` and `rightmin` have an effect on all elements that are matched by the selector, `leftminPerLang` and `rightminPerLang` are language specific.
 ````html
 <script>
 var Hyphenopoly = {
-    require: [...],
-    paths: [...],
+    require: {...},
+    paths: {...},
     setup: {
-        classnames: {
-            "hyphenate": {
+        selectors: {
+            ".hyphenate": {
                 leftminPerLang: {
                     "en-us": 3,
                     "de": 4
@@ -338,11 +338,11 @@ Minimal length of words to be hyphenated.
 ````html
 <script>
 var Hyphenopoly = {
-    require: [...],
-    paths: [...],
+    require: {...},
+    paths: {...},
     setup: {
-        classnames: {
-            "hyphenate": {
+        selectors: {
+            ".hyphenate": {
                 minWordLength: 6
             }
         }
@@ -360,11 +360,11 @@ Prevent [orphans](https://en.wikipedia.org/wiki/Widows_and_orphans)
 ````html
 <script>
 var Hyphenopoly = {
-    require: [...],
-    paths: [...],
+    require: {...},
+    paths: {...},
     setup: {
-        classnames: {
-            "hyphenate": {
+        selectors: {
+            ".hyphenate": {
                 orphanControl: 1
             }
         }
