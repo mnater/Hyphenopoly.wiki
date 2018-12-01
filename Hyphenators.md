@@ -49,10 +49,10 @@ In the example above we enforced Hyphenopoly_Loader.js to use Hyphenopoly.js for
         },
         setup: {
             selectors: {
-                "hyphenate": {
+                ".hyphenate": {
                     hyphen: "•"
                 },
-                "hyphenatePipe": {
+                ".hyphenatePipe": {
                     hyphen: "|"
                 }
             }
@@ -63,7 +63,7 @@ In the example above we enforced Hyphenopoly_Loader.js to use Hyphenopoly.js for
 <script>
     Hyphenopoly.hyphenators["en-us"].then((hyphenator_en) => {
         console.log(hyphenator_en("Hyphenation")); //Hy•phen•ation
-        console.log(hyphenator_en("Hyphenation", "hyphenatePipe")); //Hy|phen|ation
+        console.log(hyphenator_en("Hyphenation", ".hyphenatePipe")); //Hy|phen|ation
     })
 </script>
 ````
@@ -84,7 +84,7 @@ When handing over a HTMLELEMENT instead of a string `hyphenators` directly hyphe
         },
         setup: {
             selectors: {
-                "hyphenate": {
+                ".hyphenate": {
                     hyphen: "•"
                 }
             }
