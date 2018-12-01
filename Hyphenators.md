@@ -106,7 +106,7 @@ When handing over a HTMLELEMENT instead of a string `hyphenators` directly hyphe
 </html>
 ````
 
-### Furhter notes and compatibility
+### Further notes and compatibility
 Instead of using `.then` on the Promises we could also use `async/await`:
 
 ````javascript
