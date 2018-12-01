@@ -29,7 +29,7 @@ Hyphenopoly_Loader.js creates a [Promise](https://developer.mozilla.org/en-US/do
 </script>
 ````
 
-In the example above we enforced Hyphenopoly_Loader.js to use Hyphenopoly.js for `en-us`. Since the UA seems to support CSS3-hyphens for french `Hyphenopoly.hyphenators` only contain a Promise for a `en-us`-hyphenator.
+In the example above we enforced Hyphenopoly_Loader.js to use Hyphenopoly.js for `en-us`. Since the UA seems to support CSS3-hyphens for German, `Hyphenopoly.hyphenators` only contain a Promise for a `en-us`-hyphenator.
 
 ### Use `Hyphenopoly.hyphenators` for Strings
 `hyphenators` are Promises. They are resolved as soon as everything necessary is loaded and ready (or rejected when something goes wrong). `hyphenators` resolve to a language specific function (a `hyphenator`) that hyphenates its input according to the settings for selectors (default: `.hyphenate`):
@@ -119,5 +119,4 @@ runHyphenator("hyphenateme");
 If Promises are not supported by the browser an error is dispatched.
 
 All modern Browsers [support Promises](https://caniuse.com/#feat=promises) and the [`async/await`-syntax](https://caniuse.com/#feat=async-functions). If you need to support IE11 use a polyfill for promises (e.g. [taylorhakes/promise-polyfill](https://github.com/taylorhakes/promise-polyfill)) and stick to the `.then`-syntax.
-
 
