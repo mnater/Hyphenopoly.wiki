@@ -74,7 +74,7 @@ setup: {
     }
 }
 ````
-See (CSS-Selectors on MDN)[https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors] for a complete reference on CSS-Selectors.
+See [CSS-Selectors on MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) for a complete reference on CSS-Selectors.
 
 
 
