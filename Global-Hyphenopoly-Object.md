@@ -20,13 +20,13 @@ To force the usage of Hyphenopoly.js (e.g. for testing or if you prefer to use y
 
 # Optional Fields
 ## paths
-By default Hyphenopoly looks in `../patterns/` for .hpb-files and in `../` for other resources.
+By default Hyphenopoly looks in `../Hyphenopoly/patterns/` for .hpb-files and in `../Hyphenopoly/` for other resources.
 
 These pathes can be reconfigured:
 The `paths` field must be an object with two key-value-pairs:
 ````javascript
 paths: {
-    patterndir: "../patterns/", //path to the pattern files
+    patterndir: "../patterns/", //path to the directory of pattern files
     maindir: "../" //path to the directory where the other ressources are stored
 }
 ````
