@@ -84,7 +84,7 @@ __pro:__
 - the error will be fixed in long term (sometimes, maybe)
 
 __contra:__
-- fixing patterns often takes a long time (nat all patterns are actively maintained)
+- fixing patterns often takes a long time (not all patterns are actively maintained)
 - fixing the patterns often requires extended knowledge
 
 As an intermediate step to improved patterns, patterns also have the ability to include exceptions. Follow this guide ([todo](todo)) to improve the patterns Hyphenopoly.js uses.
