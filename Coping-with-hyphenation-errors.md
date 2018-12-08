@@ -66,7 +66,7 @@ var Hyphenopoly = {
 };
 </script>
 ````
-In the example above Hyphenopoly.js will never hyphenate the word "FORTRAN" (exceptions are not case sensitive) and hyphenate the words "dictionary", "dictionaries" and "blogosphere" at the positions marked with a hyphen-minus.
+In the example above Hyphenopoly.js will never hyphenate the word "desert" (exceptions are not case sensitive) and hyphenate the words "dictionary", "dictionaries" and "blogosphere" at the positions marked with a hyphen-minus.
 
 __pro:__
 - one place for all exceptions
