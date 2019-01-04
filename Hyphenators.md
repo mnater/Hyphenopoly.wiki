@@ -123,10 +123,9 @@ All modern Browsers [support Promises](https://caniuse.com/#feat=promises) and t
 ## Use case: Hyphenopoly in react
 `hyphenators` are very important in dynamically generated web-content (web-apps). The following describes some first steps in how to use Hyphenopoly in react-apps. Please note that I'm not an expert in react.js If you find a better way I'd highly appreciate your ideas.
 
-### tldr;
 1. [download](https://github.com/mnater/Hyphenopoly/releases/latest) and copy the latest version of Hyphenopoly to your react's `public` folder.
 
-2. Configure `window.Hyphenopoly` and load `Hyphenopoly_Loader.js` in your react's index.html
+2. Configure `window.Hyphenopoly` and load `Hyphenopoly_Loader.js` in your react's index.html:
 
 ````html
 <!DOCTYPE html>
@@ -172,7 +171,9 @@ All modern Browsers [support Promises](https://caniuse.com/#feat=promises) and t
 ````
 
 
-3. Define a `React.Component` that triggers Hyphenopoly (if necessary) on `componentDidUpdate`. `hyphenateText.js`:
+3. Define a `React.Component` that triggers Hyphenopoly (if necessary) on `componentDidUpdate`.
+
+`hyphenateText.js`:
 ````javascript
 'use strict';
 
