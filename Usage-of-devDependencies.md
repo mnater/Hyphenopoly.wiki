@@ -31,8 +31,11 @@ In your `Hyphenopoly`-directory run `npm install`. This will install the devDepe
 
 This will install:
 * [eslint](https://eslint.org)
-* [terser](https://github.com/fabiosantoscode/terser)
+* [eslint-plugin-security](https://github.com/nodesecurity/eslint-plugin-security)
+* [remark-cli](https://www.npmjs.com/package/remark-cli)
+* [remark-preset-lint-recommended](https://github.com/remarkjs/remark-lint/tree/master/packages/remark-preset-lint-recommended)
 * [tap](https://www.npmjs.com/package/tap)
+* [terser](https://github.com/fabiosantoscode/terser)
 
 and their dependencies.
 
