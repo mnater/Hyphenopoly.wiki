@@ -6,7 +6,7 @@ This module provides hyphenation for node.js applications.
 ## Install
 
 ````
-npm install hyphenopoly@^2.0.0
+npm install hyphenopoly
 ````
 
 ## Usage
@@ -55,6 +55,31 @@ textHyphenators.get("en-us").then(
 );
 ````
 
+## Synchronous mode
+
+By default, `Hyphenopoly.config` returns a promise (or a `Map` of promises). Some code bases are not yet capable of handling async code.
+By setting `"sync" : true` the hyphenopoly module switches to a sync mode.
+
+````javascript
+const hyphenopoly = require("hyphenopoly");
+
+const hyphenator = hyphenopoly.config({
+    "sync": true,
+    "require": ["de", "en-us"],
+    "hyphen": "•",
+    "exceptions": {
+        "en-us": "en-han-ces"
+    }
+});
+
+const hy1 = hyphenator.get("en-us")("hyphenation enhances justification.");
+const hy2 = hyphenator.get("de")("Silbentrennung verbessert den Blocksatz.");
+
+
+console.log(hy1);
+console.log(hy2);
+````
+
 ## Configuration
 
 The `.config`-method takes an object as argument:
@@ -74,7 +99,8 @@ Defaults:
         "patterndir": `${__dirname}/patterns/
     },
     "require": [],
-    "rightmin": 0
+    "rightmin": 0,
+    "sync": false
 }
 ````
 
