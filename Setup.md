@@ -4,6 +4,7 @@ These page documents the optional fields in `setup`:
   * [dontHyphenate](#donthyphenate)
   * [dontHyphenateClass](#donthyphenateclass)
   * [exceptions](#exceptions)
+  * [hide](#hide)
   * [normalize](#normalize)
   * [safeCopy](#safecopy)
   * [timeout](#timeout)
@@ -156,6 +157,33 @@ var Hyphenopoly = {
 The exceptions object must contain language-codes as keys (or "global" for all languages). The values must be words separated by `,⎵` (comma, space), where a hyphen-minus marks the hyphenation points.
 If the word does not contain a hyphen, it will not be hyphenated by Hyphenopoly.js
 
+## hide
+````
+type: string ("all" | "element" | "text")
+default: "all"
+````
+Define if and how elements are made unvisible while being hyphenated.
+````html
+<script>
+var Hyphenopoly = {
+    require: {...},
+    paths: {...},
+    setup: {
+        hide: "element"
+    }
+};
+</script>
+````
+To prevent a flash of unhyphenated content (FOUHC) Hyphenopoly hides the elements being hyphenated. Depending on the structure of your page this can lead to visual flicker. You can change the way Hyphenopoly hides the content:
+
+- `all` hides the whole page by inserting the following CSS-rule `html {visibility: hidden !important}`
+- `element` hides the selected elements by inserting the following CSS-rule for each selector: `<selector> {visibility: hidden !important}`
+- `text` hides only the text of the selected elements by inserting the following CSS-rule for each selector: `<selector> {color: transparent !important}`
+- any other keyword prevents hiding.
+
+These CSS-rules are removed, when Hyphenopoly has finished its job or when the [timeout](#timeout) gets fired.
+
+
 ## normalize
 ````
 type: boolean
@@ -221,6 +249,8 @@ var Hyphenopoly = {
 ````
 To prevent a _Flash Of Unhyphenated Content (FOUHC)_ Hyphenopoly_Loader.js hides text to be hyphenated until hyphenation is done. If something goes wrong (e.g. a ressource didn't load correctly) this timeout saves us from an empty page. The timeout is cleared when hyphenation succeeds.
 If the timeout kicks in, the `onTimeOut`event is fired.
+
+See [hide](#hide) about different ways of hiding.
 
 # Selector Based Settings
 These settings can be set for each set of elements that are matched by the given selector.
