@@ -102,6 +102,10 @@ See [Events](https://github.com/mnater/Hyphenopoly/wiki/Events)
 (new in Version 2.5.0)
 See [Hyphenators](https://github.com/mnater/Hyphenopoly/wiki/Hyphenators)
 
+## Unhyphenate
+(new in Version 2.7.0)
+To remove all hyphenation previously applied by Hyphenopoly call `Hyphenopoly.unhyphenate();`.
+
 # Putting it all together
 A typical init could look like this:
 ````javascript
@@ -121,7 +125,6 @@ const Hyphenopoly = {
     }
 }
 ````
-
 
 # Internal Fields
 If you `console.dir(Hyphenopoly)` you'll see lots of other data that is internally used by Hyphenopoly_Loader.js and Hyphenopoly.js but isn't meant to be changed by the user.
