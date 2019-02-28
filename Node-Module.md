@@ -118,6 +118,14 @@ For documentation about the other options see the `Hyphenopoly.js`-documentation
 - [paths](https://github.com/mnater/Hyphenopoly/wiki/Global-Hyphenopoly-Object#paths)
 - [rightmin](https://github.com/mnater/Hyphenopoly/wiki/Setup#leftmin-and-rightmin)
 
+## Supported languages (since Version 2.8.0)
+A list of supported languages can be programmatically obtained by looking at `Hyphenopoly.supportedLanguages`:
+````javascript
+const Hyphenopoly = require("hyphenopoly");
+Hyphenopoly.supportedLanguages.includes("en-us"); //true
+Hyphenopoly.supportedLanguages.includes("en"); //false
+````
+
 ## Performance
 
 On my machine with node.js 10.0.1:
@@ -125,8 +133,7 @@ On my machine with node.js 10.0.1:
 | module        | setup         | hyphenate 100 de words |
 | ------------- | -------------:| ----------------------:|
 | _hyphenopoly_ | _12ms_        | _2ms_                  |
-| hyphen        | 40ms          | 370ms                  |
-| hypher        | 70ms          | 3ms                    |
-
+| [hyphen](https://www.npmjs.com/package/hyphen)        | 40ms          | 370ms                  |
+| [hypher](https://www.npmjs.com/package/hypher)        | 70ms          | 3ms                    |
 
 
