@@ -25,6 +25,9 @@ Welcome to the wiki!
 **In node.js – hyphenopoly.module.js**
 * [hyphenopoly.module](https://github.com/mnater/Hyphenopoly/wiki/Node-Module)
 
+**Special use cases**
+* [->](https://github.com/mnater/Hyphenopoly/wiki/Special-use-cases)
+
 **Develop**
 * [Dev Tools (devDeps)](https://github.com/mnater/Hyphenopoly/wiki/Usage-of-devDependencies)
 * [Branching Model](https://github.com/mnater/Hyphenopoly/wiki/Branching-Model)
