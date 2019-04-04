@@ -91,6 +91,7 @@ Defaults:
     "exceptions": {},
     "hyphen": String.fromCharCode(173),
     "leftmin": 0,
+    "loader": "fs",
     "minWordLength": 6,
     "normalize": false,
     "orphanControl": 1,
@@ -106,6 +107,19 @@ Defaults:
 
 The only option that Must be set is `require` which takes an array of language-tags.
 
+### loader
+By default hyphenopoly.module.js loads pattern files and hyphenEnginge by using nodes "fs"-module.
+This can be changed to the "http"-module by setting the `loader` to "http":
+````javascript
+const hyphenator = hyphenopoly.config({
+    "require": […],
+    "loader": "http"
+});
+
+````
+This is useful if the module is transformed to a script used in a webbrowser (e.g. by using [browserify](http://browserify.org)).
+
+### other options
 For documentation about the other options see the `Hyphenopoly.js`-documentation:
 
 - [compound](https://github.com/mnater/Hyphenopoly/wiki/Setup#compound)
