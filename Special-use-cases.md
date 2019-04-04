@@ -53,7 +53,7 @@ Transform the module
 ````shell
 browserify main.js -o bundle.js
 ````
-This will generate the script-file `bundle.js`. Usage of a minifying tool ()
+This will generate the script-file `bundle.js`. Usage of a minifying tool (e.g. [tinyify](https://github.com/browserify/tinyify)) is recommended.
 
 
 ## Hyphenate depending on media queries
