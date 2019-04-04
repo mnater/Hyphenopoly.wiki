@@ -111,3 +111,15 @@ const Hyphenopoly = {
 
 # Internal Fields
 If you `console.dir(Hyphenopoly)` you'll see lots of other data that is internally used by Hyphenopoly_Loader.js and Hyphenopoly.js but isn't meant to be changed by the user.
+
+# Reclaim memory
+Hyphenopoly is quite hungry regarding to memory usage: for each language 2MB of wasm/asm memory are allocated. If you're done with Hyphenopoly you can set `window.Hyphenopoly = null` and leave it to the garbage collector to free the memory:
+
+````javascript
+handleEvent: {
+    hyphenopolyEnd: function (e) {
+        window.Hyphenopoly = null;
+    }
+}
+````
+See [Events](https://github.com/mnater/Hyphenopoly/wiki/Events) for more details about the `hyphenopolyEnd`-event.
