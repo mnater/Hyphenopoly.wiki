@@ -5,17 +5,17 @@ __Note: A browserifyed hyphenopoly.module.js is by far larger then the Hyphenopo
 
 ### Basic setup
 Create a npm project:
-````shell
+````Shell
 npm init
 ````
 
 Install browserify as devDependency
-````shell
+````Shell
 npm install --save-dev browserify
 ````
 
 Install hyphenopoly
-````shell
+````Shell
 npm install hyphenopoly
 ````
 
@@ -50,7 +50,7 @@ hyphenate_de("Silbentrennung verbessert den Blocksatz.");
 ````
 
 Transform the module
-````shell
+````Shell
 browserify main.js -o bundle.js
 ````
 This will generate the script-file `bundle.js`. Usage of a minifying tool (e.g. [tinyify](https://github.com/browserify/tinyify)) is recommended.
