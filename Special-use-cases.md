@@ -1,5 +1,8 @@
 # Special use cases and how-to's
 
+1. [Browserify hyphenopoly.module.js](https://github.com/mnater/Hyphenopoly/wiki/Special-use-cases#browserify-hyphenopolymodulejs)
+2. [Hyphenate depending on media queries](https://github.com/mnater/Hyphenopoly/wiki/Special-use-cases#hyphenate-depending-on-media-queries)
+
 ## Browserify hyphenopoly.module.js
 __Note: A browserifyed hyphenopoly.module.js is by far larger then the Hyphenopoly_Loader.js and Hyphenopoly.js scripts which are optimized for usage in browsers.__
 
