@@ -55,6 +55,8 @@ browserify main.js -o bundle.js
 ````
 This will generate the script-file `bundle.js`. Usage of a minifying tool (e.g. [tinyify](https://github.com/browserify/tinyify)) is recommended.
 
+_Note:_ Make sure the directories referenced in `paths` are available.
+
 
 ## Hyphenate depending on media queries
 In CSS hyphenation can be restricted to special media-queries. If hyphenation on a website must be dependent of e.g. the width of the window and only active on small screens, you'd do somethink like this:
