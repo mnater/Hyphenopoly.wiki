@@ -125,3 +125,13 @@ Default-action: null
 cancellable: true
 Fields: `el` (element), `lang` (language-code)
 ````
+
+### tearDown-Event
+(new in v3.0.0)
+Fired just before Hyphenopoly is deleted if the browser supports native CSS.
+
+````
+Default-action: null
+cancellable: true
+Fields: null
+````
