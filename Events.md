@@ -72,6 +72,16 @@ cancellable: false
 Fields: `msg` (list of what has been loaded)
 ````
 
+### loadError-Event
+(new in v3.0.0)
+Fired just before Hyphenopoly is deleted if the browser supports native CSS.
+
+````
+Default-action: Remove elements from the internal list of elements to be hyphenated.
+cancellable: false
+Fields: `msg` (list of what has not been loaded)
+````
+
 ### elementsReady-Event
 Fired when elements are collected and ready for hyphenation.
 
