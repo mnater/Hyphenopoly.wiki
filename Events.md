@@ -44,16 +44,6 @@ cancellable: false
 Fields: `msg` (list of what has been loaded)
 ````
 
-To hyphenate dynamically added content just dispatch the `contentLoaded`-Event after content has been updated:
-
-````javascript
-function getContent() {
-    //do AJAX-stuff
-    //add/change elements
-    Hyphenopoly.events.dispatch("contentLoaded");
-}
-````
-
 ### engineLoaded-Event
 Fired when the (w)asm-engine is instantiated.
 
