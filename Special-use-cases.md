@@ -4,6 +4,8 @@
 2. [Webpack](https://github.com/mnater/Hyphenopoly/wiki/Special-use-cases#webpack)
 3. [Hyphenate depending on media queries](https://github.com/mnater/Hyphenopoly/wiki/Special-use-cases#hyphenate-depending-on-media-queries)
 
+__Note: It's not recommended to use `hyphenopoly.module.js` in a browser environment. See e.g. [this guide](https://github.com/mnater/Hyphenopoly/wiki/Hyphenators#use-case-hyphenopoly-in-react) on how to use Hyphenopoly in react.__
+
 ## Browserify hyphenopoly.module.js
 __Note: A browserifyed hyphenopoly.module.js is by far larger then the Hyphenopoly_Loader.js and Hyphenopoly.js scripts which are optimized for usage in browsers.__
 
@@ -62,6 +64,8 @@ This will generate the script-file `bundle.js`. Usage of a minifying tool (e.g. 
 _Note:_ Make sure the directories referenced in `paths` are available.
 
 ## Webpack
+__Note: A webpacked hyphenopoly.module.js is by far larger then the Hyphenopoly_Loader.js and Hyphenopoly.js scripts which are optimized for usage in browsers.__
+
 Like `browserify` `webpack` will not shim "fs". Thus we have to tell `webpack` to shim the "fs" module with an empty object and configure `hyphenopoly` to use the "http"-loader.
 
 webpack.config.js
