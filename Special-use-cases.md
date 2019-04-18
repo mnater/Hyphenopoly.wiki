@@ -1,7 +1,8 @@
 # Special use cases and how-to's
 
 1. [Browserify hyphenopoly.module.js](https://github.com/mnater/Hyphenopoly/wiki/Special-use-cases#browserify-hyphenopolymodulejs)
-2. [Hyphenate depending on media queries](https://github.com/mnater/Hyphenopoly/wiki/Special-use-cases#hyphenate-depending-on-media-queries)
+2. [Webpack](https://github.com/mnater/Hyphenopoly/wiki/Special-use-cases#webpack)
+3. [Hyphenate depending on media queries](https://github.com/mnater/Hyphenopoly/wiki/Special-use-cases#hyphenate-depending-on-media-queries)
 
 ## Browserify hyphenopoly.module.js
 __Note: A browserifyed hyphenopoly.module.js is by far larger then the Hyphenopoly_Loader.js and Hyphenopoly.js scripts which are optimized for usage in browsers.__
@@ -22,7 +23,7 @@ Install hyphenopoly
 npm install hyphenopoly
 ````
 
-Setup hyphenopoly in main.js. Make sure to set the loader to "http":
+Setup hyphenopoly in main.js. Make sure to set the loader to "http" since browserify will not shim the "fs" module:
 ````javascript
 "use strict";
 
@@ -60,6 +61,32 @@ This will generate the script-file `bundle.js`. Usage of a minifying tool (e.g. 
 
 _Note:_ Make sure the directories referenced in `paths` are available.
 
+## Webpack
+Like `browserify` `webpack` will not shim "fs". Thus we have to tell `webpack` to shim the "fs" module with an empty object and configure `hyphenopoly` to use the "http"-loader.
+
+webpack.config.js
+````javascript
+module.exports = {
+  node: {
+    fs: "empty" //<- prevent "fs not found"
+  }
+};
+````
+
+index.js
+````javascript
+const hyphenopoly = require("hyphenopoly");
+
+const hyphenator = hyphenopoly.config({
+    "require": ["de", "en-us"],
+    "paths": {
+        "maindir": "../node_modules/hyphenopoly/",
+        "patterndir": "../node_modules/hyphenopoly/patterns/"
+    },
+    "hyphen": "•",
+    "loader": "http"
+});
+````
 
 ## Hyphenate depending on media queries
 In CSS hyphenation can be restricted to special media-queries. If hyphenation on a website must be dependent of e.g. the width of the window and only active on small screens, you'd do somethink like this:
