@@ -44,6 +44,8 @@ cancellable: false
 Fields: `msg` (list of what has been loaded)
 ````
 
+_note: use [Hyphenators](https://github.com/mnater/Hyphenopoly/wiki/Hyphenators) to prevent a costly rehyphenation of the whole document_
+
 ### engineLoaded-Event
 Fired when the (w)asm-engine is instantiated.
 
